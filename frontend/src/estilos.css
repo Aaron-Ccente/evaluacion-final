@@ -66,12 +66,11 @@ input::placeholder { color: #829299; font-weight: 500; }
 .error { background: #fff1ef; color: #a43432; padding: 12px 16px; font-size: .9rem; border-radius: 9px; }
 .acceso { min-height: 100dvh; display: grid; grid-template-columns: 48% 52%; background: white; }
 .portada {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   padding: clamp(32px, 5vw, 84px);
   color: #fff;
-  background: linear-gradient(155deg, #073c40, #0b615b 63%, #167971);
+  background: #086448;
 }
 .marca { display: flex; align-items: center; gap: 12px; }
 .marca strong { font-size: 1.63rem; letter-spacing: -.04em; font-weight: 800; }
@@ -82,11 +81,10 @@ input::placeholder { color: #829299; font-weight: 500; }
   padding-left: 15px;
   border-left: 1px solid #ffffff5c;
 }
-.titulo-portada { margin: clamp(52px, 9vh, 128px) 0 19vw; }
+.titulo-portada { margin: auto 0; padding: 48px 0 88px; }
 .titulo-portada h1 { font-size: clamp(3.35rem, 5.3vw, 6.5rem); line-height: 1.04; letter-spacing: -.055em; }
 .titulo-portada em { font-style: normal; color: #b3efce; }
 .titulo-portada p { font-size: clamp(.9rem, 1.29vw, 1.3rem); margin-top: 22px; color: #e3f3eb; }
-.paisaje { width: 100%; position: absolute; bottom: -1px; left: 0; z-index: -1; }
 .panel { display: grid; place-items: center; padding: 54px 8%; }
 .login { width: min(100%, 408px); }
 .etiqueta {
@@ -110,10 +108,9 @@ input::placeholder { color: #829299; font-weight: 500; }
 @media (max-width: 800px) {
   .acceso { display: block; }
   .portada { padding: 28px 7%; }
-  .titulo-portada { margin: 25px 0 0; }
+  .titulo-portada { margin: 25px 0 0; padding: 0; }
   .titulo-portada h1 { font-size: 2rem; }
   .titulo-portada p { display: none; }
-  .paisaje { width: min(58%, 340px); left: auto; right: -5%; mask-image: linear-gradient(to right, transparent, black 30%); }
   .marca strong { font-size: 1.2rem; }
   .marca span { font-size: .66rem; }
   .marca svg { width: 32px; }

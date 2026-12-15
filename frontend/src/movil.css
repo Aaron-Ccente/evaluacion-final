@@ -1,0 +1,43 @@
+@media (max-width: 940px) {
+  .directorio { padding: 30px 0; }
+  .tabla { padding: 0 20px; }
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { position: relative; border-top: 1px solid var(--borde); padding: 16px 0; }
+  tbody td, tbody td:first-child, tbody td:last-child { padding: 5px 0; border: none; max-width: none; }
+  tbody td[data-label] { display: grid; grid-template-columns: 80px 1fr; align-items: baseline; }
+  tbody td[data-label]::before { content: attr(data-label); color: var(--gris); font-size: .78rem; font-weight: 750; }
+  .codigo { justify-self: start; }
+  .nombre { margin: 0 86px 9px 0; min-width: 0; }
+  .acciones { position: absolute; top: 19px; right: 0; }
+  .acciones .icono { background: #f1f6f5; }
+  .acciones .borrar { background: #fff2f1; }
+  .paginacion { border-top: 1px solid var(--borde); }
+  .filtros { padding: 18px 20px; }
+}
+@media (max-width: 680px) {
+  .barra .contenedor { min-height: 64px; }
+  .identidad span, .cuenta > span { display: none; }
+  .cuenta button { margin: 0; }
+  .cabecera, .filtros { flex-direction: column; align-items: stretch; gap: 14px; }
+  .cabecera { margin-bottom: 20px; }
+  .cabecera h1 { font-size: 1.9rem; }
+  .selector, .selector select, .filtros .entrada { width: 100%; max-width: none; }
+  .filtros { padding: 16px; gap: 10px; }
+  .tabla { padding: 0 16px; }
+  .filtros input, .selector select, .campos input { font-size: 1rem; }
+  .filtros input::placeholder { font-size: .82rem; }
+  .paginacion { padding: 10px 16px; }
+  .paginacion div { gap: 6px; }
+  .vacio { min-height: 250px; }
+  dialog { padding: 20px; }
+  .titulo-modal { margin-bottom: 15px; }
+  .titulo-modal h2 { font-size: 1.21rem; }
+  .campos { grid-template-columns: 1fr; gap: 12px; }
+  .campos .entrada { margin-top: 4px; }
+  .botones { flex-direction: column-reverse; align-items: stretch; margin-top: 20px; }
+}
+@media (max-width: 380px) {
+  .nombre .avatar { display: none; }
+  .nombre { min-height: 36px; }
+}

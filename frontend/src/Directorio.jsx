@@ -6,7 +6,6 @@ import {
 import { solicitar } from './api'
 import Confirmacion from './Confirmacion'
 import Formulario from './Formulario'
-import './modal.css'
 
 const POR_PAGINA = 8
 const normalizar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()

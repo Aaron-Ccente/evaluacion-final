@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { guardarSesion, leerSesion } from './api'
 import Acceso from './Acceso'
 import Directorio from './Directorio'
-import './directorio.css'
 import '@fontsource-variable/manrope'
 import './estilos.css'
+import './directorio.css'
+import './modal.css'
+import './movil.css'
 
 export default function App() {
   const [sesion, setSesion] = useState(leerSesion)

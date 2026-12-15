@@ -24,7 +24,7 @@ dialog .error { margin-top: 18px; }
 .advertencia { color: #4e666b; line-height: 1.7; overflow-wrap: anywhere; }
 .peligro { color: white; background: #bb3838; }
 .peligro:hover { background: #9f2727; }
-.borrar { color: #bd4242; }
+.icono.borrar { color: #bd4242; }
 .borrar:hover { background: #ffefef; color: #9f2727; }
 .aviso {
   position: fixed;
