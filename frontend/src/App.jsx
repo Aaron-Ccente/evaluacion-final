@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { guardarSesion, leerSesion } from './api'
 import Acceso from './Acceso'
+import Directorio from './Directorio'
+import './directorio.css'
 import '@fontsource-variable/manrope'
 import './estilos.css'
 
@@ -26,5 +28,5 @@ export default function App() {
   }, [])
 
   if (!sesion) return <Acceso alEntrar={cambiarSesion} aviso={aviso} />
-  return <main><h1>{sesion.correo}</h1><button onClick={() => cambiarSesion(null)}>Cerrar sesión</button></main>
+  return <Directorio key={sesion.correo} correo={sesion.correo} salir={() => cambiarSesion(null)} />
 }

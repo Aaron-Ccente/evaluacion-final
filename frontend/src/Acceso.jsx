@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Eye, EyeOff, GraduationCap, LockKeyhole, Mail } from 'lucide-react'
 import { solicitar } from './api'
+import Paisaje from './Paisaje'
 
 export default function Acceso({ alEntrar, aviso }) {
   const [registro, cambiarRegistro] = useState(false)
@@ -47,6 +48,7 @@ export default function Acceso({ alEntrar, aviso }) {
           <h1>Registro<br /><em>estudiantil</em></h1>
           <p>Facultad de Ingeniería de Sistemas</p>
         </div>
+        <Paisaje />
       </section>
       <section className="panel">
         <form className="login" onSubmit={enviar}>
