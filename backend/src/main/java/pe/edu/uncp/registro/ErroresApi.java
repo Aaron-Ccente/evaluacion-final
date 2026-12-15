@@ -35,8 +35,10 @@ public class ErroresApi {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
-    Error duplicado() {
-        return new Error("Ya existe una cuenta con ese correo.");
+    Error duplicado(jakarta.servlet.http.HttpServletRequest request) {
+        return new Error(request.getServletPath().equals("/register")
+                ? "Ya existe una cuenta con ese correo."
+                : "Ya existe un estudiante con ese código, DNI o correo.");
     }
 
     @ExceptionHandler(ResponseStatusException.class)
