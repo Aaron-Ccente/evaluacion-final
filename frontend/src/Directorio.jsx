@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, ChevronLeft, ChevronRight, GraduationCap, LogOut, Search, Users, X } from 'lucide-react'
+import {
+  BookOpen, ChevronLeft, ChevronRight, CircleCheck, GraduationCap,
+  LogOut, Pencil, Plus, Search, Trash2, Users, X,
+} from 'lucide-react'
 import { solicitar } from './api'
-import { Pencil, Plus } from 'lucide-react'
+import Confirmacion from './Confirmacion'
 import Formulario from './Formulario'
 import './modal.css'
 
@@ -17,6 +20,14 @@ export default function Directorio({ correo, salir }) {
   const [carrera, setCarrera] = useState('')
   const [pagina, setPagina] = useState(1)
   const [formulario, setFormulario] = useState(null)
+  const [pendiente, setPendiente] = useState(null)
+  const [aviso, setAviso] = useState(null)
+
+  useEffect(() => {
+    if (!aviso) return
+    const reloj = setTimeout(() => setAviso(null), 3800)
+    return () => clearTimeout(reloj)
+  }, [aviso])
 
   useEffect(() => {
     const control = new AbortController()
@@ -41,6 +52,7 @@ export default function Directorio({ correo, salir }) {
   const filas = resultados.slice(inicio, inicio + POR_PAGINA)
 
   function guardado(estudiante) {
+    setAviso({ texto: formulario.id ? 'Cambios guardados' : 'Estudiante registrado' })
     const lista = estudiantes.filter(e => e.id !== estudiante.id)
     lista.push(estudiante)
     lista.sort((a, b) => a.apellidos.localeCompare(b.apellidos, 'es') || a.nombres.localeCompare(b.nombres, 'es'))
@@ -48,6 +60,15 @@ export default function Directorio({ correo, salir }) {
     limpiar()
     setPagina(Math.floor(lista.indexOf(estudiante) / POR_PAGINA) + 1)
     setFormulario(null)
+  }
+
+  function eliminado() {
+    const lista = estudiantes.filter(e => e.id !== pendiente.id)
+    setEstudiantes(lista)
+    if (!lista.some(e => e.carreraProfesional === carrera)) setCarrera('')
+    setPagina(filas.length === 1 ? Math.max(1, actual - 1) : actual)
+    setPendiente(null)
+    setAviso({ texto: 'Estudiante eliminado' })
   }
 
   function limpiar() {
@@ -133,6 +154,8 @@ export default function Directorio({ correo, salir }) {
                         <td><div className="acciones">
                           <button className="icono" onClick={() => setFormulario(e)}
                             aria-label={'Editar a ' + e.nombres} title="Editar"><Pencil size={17} /></button>
+                          <button className="icono borrar" onClick={() => setPendiente(e)}
+                            aria-label={'Eliminar a ' + e.nombres} title="Eliminar"><Trash2 size={17} /></button>
                         </div></td>
                       </tr>)}
                     </tbody>
@@ -153,6 +176,11 @@ export default function Directorio({ correo, salir }) {
         </section>
       </main>
       {formulario && <Formulario estudiante={formulario} cerrar={() => setFormulario(null)} alGuardar={guardado} />}
+      {pendiente && <Confirmacion estudiante={pendiente} cerrar={() => setPendiente(null)} alEliminar={eliminado} />}
+      {aviso && <div className="aviso" role="status">
+        <CircleCheck size={19} />{aviso.texto}
+        <button aria-label="Cerrar aviso" onClick={() => setAviso(null)}><X size={16} /></button>
+      </div>}
     </>
   )
 }

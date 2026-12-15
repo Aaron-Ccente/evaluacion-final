@@ -21,3 +21,26 @@ dialog::backdrop { background: #0b272d77; backdrop-filter: blur(3px); }
 dialog .error { margin-top: 18px; }
 .acciones { gap: 4px; }
 .vacio p { font-size: .9rem; }
+.advertencia { color: #4e666b; line-height: 1.7; overflow-wrap: anywhere; }
+.peligro { color: white; background: #bb3838; }
+.peligro:hover { background: #9f2727; }
+.borrar { color: #bd4242; }
+.borrar:hover { background: #ffefef; color: #9f2727; }
+.aviso {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #114c47;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px #102f3033;
+  padding: 15px 20px;
+  font-size: .9rem;
+  width: max-content;
+  max-width: 94%;
+}
+.aviso button { padding: 4px; }
