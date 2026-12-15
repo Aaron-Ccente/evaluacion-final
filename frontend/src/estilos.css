@@ -1,0 +1,120 @@
+* { box-sizing: border-box; }
+:root {
+  font: 500 16px/1.5 'Manrope Variable', sans-serif;
+  color: #162e33;
+  background: #f5f8f8;
+  --verde: #087467;
+  --oscuro: #07574f;
+  --gris: #60727a;
+  --borde: #dae3e5;
+}
+body, h1, h2, p { margin: 0; }
+h1, h2 { line-height: 1.18; font-weight: 800; letter-spacing: -.04em; }
+button, input, select { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background .16s, color .16s;
+}
+button:disabled { cursor: wait; opacity: .65; }
+button:focus-visible, select:focus-visible { outline: 3px solid #60c7bc; outline-offset: 3px; }
+svg { flex: none; }
+.primario, .secundario, .peligro {
+  padding: 0 20px;
+  min-height: 46px;
+  font-size: .91rem;
+  border-radius: 10px;
+}
+.primario { background: var(--verde); color: white; }
+.primario:hover { background: var(--oscuro); }
+.secundario { background: white; border: 1px solid var(--borde); }
+.secundario:hover, .icono:hover { color: var(--oscuro); background: #e8f5f2; }
+.icono { color: var(--gris); width: 36px; height: 36px; border-radius: 8px; flex: none; }
+label { display: block; font-size: .87rem; font-weight: 750; }
+.entrada {
+  margin-top: 8px;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  border: 1px solid #cdd9dc;
+  background: white;
+  color: #73878d;
+  padding: 0 10px 0 15px;
+  border-radius: 10px;
+  min-height: 52px;
+}
+.entrada:focus-within { border-color: var(--verde); box-shadow: 0 0 0 3px #08746717; }
+.entrada input {
+  width: 100%;
+  padding: 12px 0;
+  min-width: 0;
+  font-size: .94rem;
+  color: #173637;
+  background: transparent;
+  font-weight: 550;
+  outline: 0;
+  border: 0;
+}
+input::placeholder { color: #829299; font-weight: 500; }
+.error { background: #fff1ef; color: #a43432; padding: 12px 16px; font-size: .9rem; border-radius: 9px; }
+.acceso { min-height: 100dvh; display: grid; grid-template-columns: 48% 52%; background: white; }
+.portada {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(32px, 5vw, 84px);
+  color: #fff;
+  background: #086448;
+}
+.marca { display: flex; align-items: center; gap: 12px; }
+.marca strong { font-size: 1.63rem; letter-spacing: -.04em; font-weight: 800; }
+.marca span {
+  font-size: .76rem;
+  font-weight: 600;
+  line-height: 1.38;
+  padding-left: 15px;
+  border-left: 1px solid #ffffff5c;
+}
+.titulo-portada { margin: auto 0; padding: 48px 0 88px; }
+.titulo-portada h1 { font-size: clamp(3.35rem, 5.3vw, 6.5rem); line-height: 1.04; letter-spacing: -.055em; }
+.titulo-portada em { font-style: normal; color: #b3efce; }
+.titulo-portada p { font-size: clamp(.9rem, 1.29vw, 1.3rem); margin-top: 22px; color: #e3f3eb; }
+.panel { display: grid; place-items: center; padding: 54px 8%; }
+.login { width: min(100%, 408px); }
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .73rem;
+  color: var(--verde);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.etiqueta::before { content: ''; width: 24px; height: 2px; background: currentColor; }
+.login h2 { font-size: clamp(2rem, 3.2vw, 2.55rem); margin: 12px 0 10px; }
+.login h2 + p { color: var(--gris); margin-bottom: 36px; font-size: .96rem; }
+.login label, .login .error { margin-top: 21px; }
+.login .primario { width: 100%; margin-top: 28px; min-height: 52px; font-size: 1rem; }
+.alternar { color: var(--gris); text-align: center; font-size: .89rem; margin-top: 26px; }
+.alternar button { color: var(--verde); }
+.alternar button:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+  .acceso { display: block; }
+  .portada { padding: 28px 7%; }
+  .titulo-portada { margin: 25px 0 0; padding: 0; }
+  .titulo-portada h1 { font-size: 2rem; }
+  .titulo-portada p { display: none; }
+  .marca strong { font-size: 1.2rem; }
+  .marca span { font-size: .66rem; }
+  .marca svg { width: 32px; }
+  .panel { padding: 40px 7%; }
+  .login h2 + p { margin-bottom: 26px; }
+  .entrada input { font-size: 1rem; }
+}
