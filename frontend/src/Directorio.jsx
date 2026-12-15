@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { BookOpen, ChevronLeft, ChevronRight, GraduationCap, LogOut, Search, Users, X } from 'lucide-react'
 import { solicitar } from './api'
+import { Pencil, Plus } from 'lucide-react'
+import Formulario from './Formulario'
+import './modal.css'
 
 const POR_PAGINA = 8
 const normalizar = texto => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -13,6 +16,7 @@ export default function Directorio({ correo, salir }) {
   const [busqueda, setBusqueda] = useState('')
   const [carrera, setCarrera] = useState('')
   const [pagina, setPagina] = useState(1)
+  const [formulario, setFormulario] = useState(null)
 
   useEffect(() => {
     const control = new AbortController()
@@ -35,6 +39,16 @@ export default function Directorio({ correo, salir }) {
   const actual = Math.min(pagina, paginas)
   const inicio = (actual - 1) * POR_PAGINA
   const filas = resultados.slice(inicio, inicio + POR_PAGINA)
+
+  function guardado(estudiante) {
+    const lista = estudiantes.filter(e => e.id !== estudiante.id)
+    lista.push(estudiante)
+    lista.sort((a, b) => a.apellidos.localeCompare(b.apellidos, 'es') || a.nombres.localeCompare(b.nombres, 'es'))
+    setEstudiantes(lista)
+    limpiar()
+    setPagina(Math.floor(lista.indexOf(estudiante) / POR_PAGINA) + 1)
+    setFormulario(null)
+  }
 
   function limpiar() {
     setBusqueda('')
@@ -65,6 +79,9 @@ export default function Directorio({ correo, salir }) {
             <span className="etiqueta">Gestión académica</span>
             <h1>Estudiantes <span>{estudiantes.length}</span></h1>
           </div>
+          <button className="primario" disabled={cargando || !!error} onClick={() => setFormulario({})}>
+            <Plus size={19} />Nuevo estudiante
+          </button>
         </div>
         <section className="tarjeta" aria-label="Directorio de estudiantes">
           <div className="filtros">
@@ -92,6 +109,7 @@ export default function Directorio({ correo, salir }) {
               <div className="vacio" role="status">
                 <div className="simbolo"><Users size={32} /></div>
                 <h2>{estudiantes.length ? 'Sin coincidencias' : 'Aún no hay estudiantes'}</h2>
+                {!estudiantes.length && <p>Usa «Nuevo estudiante» para registrar al primero.</p>}
                 {estudiantes.length > 0 && <button className="secundario" onClick={limpiar}>Limpiar filtros</button>}
               </div>
             ) : (
@@ -100,7 +118,7 @@ export default function Directorio({ correo, salir }) {
                   <table>
                     <thead><tr>
                       <th>Estudiante</th><th>Código</th><th>DNI</th>
-                      <th>Correo electrónico</th><th>Carrera profesional</th>
+                      <th>Correo electrónico</th><th>Carrera profesional</th><th>Acciones</th>
                     </tr></thead>
                     <tbody>
                       {filas.map(e => <tr key={e.id}>
@@ -112,6 +130,10 @@ export default function Directorio({ correo, salir }) {
                         <td data-label="DNI">{e.dni}</td>
                         <td data-label="Correo">{e.correo}</td>
                         <td data-label="Carrera">{e.carreraProfesional}</td>
+                        <td><div className="acciones">
+                          <button className="icono" onClick={() => setFormulario(e)}
+                            aria-label={'Editar a ' + e.nombres} title="Editar"><Pencil size={17} /></button>
+                        </div></td>
                       </tr>)}
                     </tbody>
                   </table>
@@ -130,6 +152,7 @@ export default function Directorio({ correo, salir }) {
             )}
         </section>
       </main>
+      {formulario && <Formulario estudiante={formulario} cerrar={() => setFormulario(null)} alGuardar={guardado} />}
     </>
   )
 }

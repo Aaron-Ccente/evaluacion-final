@@ -1,0 +1,23 @@
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+  border: none;
+  border-radius: 18px;
+  padding: 28px;
+  width: min(570px, 94vw);
+  color: inherit;
+  max-height: 92dvh;
+  box-shadow: 0 22px 80px #0c3d393b;
+}
+dialog::backdrop { background: #0b272d77; backdrop-filter: blur(3px); }
+.titulo-modal, .botones, .acciones { display: flex; align-items: center; gap: 10px; }
+.titulo-modal { justify-content: space-between; margin-bottom: 24px; }
+.titulo-modal h2 { font-size: 1.45rem; }
+.botones { margin-top: 25px; justify-content: end; }
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.campos label { min-width: 0; }
+.campos label:nth-last-child(-n+2) { grid-column: 1/-1; }
+.campos .entrada { min-height: 46px; }
+.campos input { padding: 10px 0; }
+dialog .error { margin-top: 18px; }
+.acciones { gap: 4px; }
+.vacio p { font-size: .9rem; }
